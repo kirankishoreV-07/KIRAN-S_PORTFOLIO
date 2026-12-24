@@ -33,6 +33,8 @@ export function useReveals(root: RefObject<HTMLElement | null>, active: boolean)
         s.revert();
       });
       ctx.revert();
+      // Text is not part of what GSAP reverts, so finish any unplayed count.
+      host.querySelectorAll<HTMLElement>('[data-reveal="count"]').forEach((el) => { el.textContent = el.dataset.value ?? el.textContent; });
     };
   }, [root, active]);
 }

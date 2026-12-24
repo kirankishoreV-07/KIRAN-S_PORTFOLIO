@@ -13,7 +13,7 @@ const tieAssets: TieAssets = {
   mobilePoster: '/assets/kiran-tie-poster-mobile.jpg',
 };
 const resources = [
-  { href: 'https://www.linkedin.com/in/v-kiran-kishore', kind: 'Professional', title: 'LinkedIn', note: 'Experience and professional connections', external: true },
+  { href: 'https://www.linkedin.com/in/kiran-kishore-venkatesan-370069317/', kind: 'Professional', title: 'LinkedIn', note: 'Experience and professional connections', external: true },
   { href: 'https://github.com/kirankishoreV-07', kind: 'Code', title: 'GitHub', note: 'Explore repositories and implementation', external: true },
   { href: resumeUrl, kind: 'Profile', title: 'Download Resume', note: 'Education, experience and project overview', external: false },
 ];

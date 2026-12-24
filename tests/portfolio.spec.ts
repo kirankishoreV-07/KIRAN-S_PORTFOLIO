@@ -1,21 +1,27 @@
 import {test,expect} from '@playwright/test';
 import {enterPortfolio,gutter,subjectExtent} from './helpers';
 import AxeBuilder from '@axe-core/playwright';
-const ids=['lazarus','sign-language','urbanpulse','vsyk','joulet'];
+const ids=['lazarus','guardian','sign-language','claimlens','urbanpulse','fraudlens','vsyk','joulet'];
 test('desktop bounded gallery reaches every project and exits to toolkit',async({page})=>{
- await page.setViewportSize({width:1440,height:1000});await enterPortfolio(page);await page.locator('.primary-button').click();
+ test.setTimeout(60000);await page.setViewportSize({width:1440,height:1000});await enterPortfolio(page);await page.locator('.primary-button').click();
  await expect(page.locator('#work')).toHaveClass(/is-horizontal/);
- for(let i=0;i<5;i++){
+ for(let i=0;i<ids.length;i++){
   await page.locator('.project-nav button').nth(i).click();await page.waitForTimeout(1600);
   const box=await page.locator('#'+ids[i]).boundingBox();const g=await gutter(page);expect(Math.abs(box!.x-g)).toBeLessThan(14);
   await page.locator('#'+ids[i]+' .project-actions button').click();await expect(page.locator('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('dialog')).toHaveCount(0);await expect(page.locator('#'+ids[i]+' .project-actions button')).toBeFocused();
  }
- await page.mouse.wheel(0,600);await page.waitForTimeout(700);await expect(page.locator('#toolkit')).toBeInViewport();
+ await page.mouse.wheel(0,600);await page.waitForTimeout(700);await expect(page.locator('#more-work')).toBeInViewport();await expect(page.locator('.build')).toHaveCount(7);
+ await page.waitForTimeout(1200);await page.locator('#toolkit').scrollIntoViewIfNeeded();await expect(page.locator('#toolkit')).toBeInViewport();
+});
+test('live project links point to the deployed sites',async({page})=>{
+ await page.goto('/#work');
+ for(const [name,url] of [['ClaimLens','https://claimlens-j64n.onrender.com'],['VSYK Chits','https://vsyk-web.vercel.app'],['CareerAI Advisor','https://career-adv.vercel.app']])await expect(page.locator(`a[aria-label="Open the live ${name} site"]`)).toHaveAttribute('href',url);
+ for(const asset of ['/assets/claimlens-live.webp','/assets/vsyk-live.webp'])expect((await page.request.get(asset)).headers()['content-type']).toContain('image');
 });
 for(const width of [390,768,1440])test(`layout and accessibility at ${width}`,async({page})=>{
  await page.setViewportSize({width,height:1000});await enterPortfolio(page);await expect(page.locator('#intro')).toHaveAttribute('data-opening','settled');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await expect(page.locator('.project-card')).toHaveCount(5);
+ await expect(page.locator('.project-card')).toHaveCount(8);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,message:n.any.map(a=>a.message)}))}))).toEqual([]);
  await page.locator('.primary-button').click();await page.waitForTimeout(2200);
  const workResults=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(workResults.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,message:n.any.map(a=>a.message)}))}))).toEqual([]);

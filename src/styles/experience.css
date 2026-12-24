@@ -80,6 +80,10 @@
 }
 .finalist-badge::before { content: '✦ ' / ''; }
 
+.world-record { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.5rem; padding-block: 1.4rem; border-block: 1px solid var(--line); color: var(--fg-2); font-size: var(--t-small); }
+.world-record-title { color: var(--fg); font-size: 1.1rem; font-weight: 500; }
+.world-record .num { margin-left: auto; color: var(--accent); }
+
 @media (max-width: 899px) {
   .role { grid-template-columns: minmax(0, 1fr); }
   .role-meta { grid-auto-flow: column; justify-content: start; gap: 1.25rem; align-items: baseline; }

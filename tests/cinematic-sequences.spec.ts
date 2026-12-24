@@ -23,8 +23,8 @@ test('laptop journey scroll selects three factual chapters and releases',async({
 test('laptop gallery stays bounded and all project actions remain reachable',async({page})=>{
  await page.setViewportSize({width:1280,height:720});await page.goto('/#work');await expect(page.locator('#work')).toHaveClass(/is-horizontal/);expect((await page.locator('.work-stage').boundingBox())!.height).toBeLessThanOrEqual(721);
  const g=await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.wrap')!).paddingLeft));
- for(let i=0;i<5;i++){await page.locator('.project-nav button').nth(i).click();await page.waitForTimeout(1500);const card=page.locator('.project-card').nth(i);const b=await card.boundingBox();expect(Math.abs(b!.x-g)).toBeLessThan(14);const action=await card.locator('.project-actions button').boundingBox();expect(action!.y+action!.height).toBeLessThan(721);}
- await page.mouse.wheel(0,500);await expect(page.locator('#toolkit')).toBeInViewport();expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThan(40000);
+ for(let i=0;i<8;i++){await page.locator('.project-nav button').nth(i).click();await page.waitForTimeout(1500);const card=page.locator('.project-card').nth(i);const b=await card.boundingBox();expect(Math.abs(b!.x-g)).toBeLessThan(14);const action=await card.locator('.project-actions button').boundingBox();expect(action!.y+action!.height).toBeLessThan(721);}
+ await page.mouse.wheel(0,500);await expect(page.locator('#more-work')).toBeInViewport();expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThan(40000);
 });
 test('reduced-motion journey is a readable timeline with every chapter',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#journey');await expect(page.locator('#journey')).toHaveAttribute('data-pinned','false');

@@ -4,7 +4,7 @@ A cinematic single-page portfolio for an AI developer working on agentic AI,
 computer vision and applied machine learning. Built with React, TypeScript and
 Vite, with two real-time WebGL film sequences driven by matte-extracted video.
 
-**Live:** deployed on Vercel · **Stack:** React 19 · TypeScript · Vite · Three.js · GSAP
+**Live:** [kiran-s-portfolio-theta.vercel.app](https://kiran-s-portfolio-theta.vercel.app) · **Stack:** React 19 · TypeScript · Vite · Three.js · GSAP
 
 ---
 

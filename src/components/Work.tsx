@@ -2,14 +2,14 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { gsap, ScrollTrigger } from '../motion/gsap';
 import { scrollToY } from '../motion/lenis';
 import { useReveals } from '../motion/reveals';
-import { projects, type Project } from '../data';
+import { moreBuilds, projects, type Project } from '../data';
 import { ProjectVisual } from './ProjectVisual';
 import { IconArrowUpRight } from './icons';
 
 const last = projects.length - 1;
 
 /** Scene 04. On large screens the stage pins and vertical scroll becomes a
- * lateral tracking shot past five projects; the stage light takes on the
+ * lateral tracking shot past every featured project; the stage light takes on the
  * colour of whichever project is in frame. */
 export function Work({ motion, onOpen }: { motion: boolean; onOpen: (p: Project, origin: HTMLElement | null) => void }) {
   const root = useRef<HTMLElement>(null);
@@ -110,11 +110,11 @@ export function Work({ motion, onOpen }: { motion: boolean; onOpen: (p: Project,
         <div className="wrap work-head">
           <div className="scene-slate">
             <p className="label"><span>04</span>Selected work</p>
-            <p className="label">Five ideas. Real systems.</p>
+            <p className="label">Eight ideas. Real systems.</p>
           </div>
           <div className="work-titlebar">
             <h2 id="work-title" className="title" data-reveal="lines">Ideas. <em>In the real world.</em></h2>
-            <p className="lead" data-reveal="fade">Five projects. Different challenges. Built with curiosity. Made with purpose.</p>
+            <p className="lead" data-reveal="fade">Eight projects. Different challenges. Built with curiosity. Made with purpose.</p>
           </div>
           <nav className="project-nav" aria-label="Choose a project">
             {projects.map((p, i) => (
@@ -144,11 +144,10 @@ export function Work({ motion, onOpen }: { motion: boolean; onOpen: (p: Project,
                   <h3 className="project-title" translate="no">{p.title}</h3>
                   <p className="project-summary">{p.summary}</p>
                   <div className="tag-list">{p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-                  {p.id === 'sign-language' && (
-                    <p className="metric-note"><strong className="serif">94.44%</strong> repository-reported validation · 17/18 clips · six classes</p>
-                  )}
+                  {p.metric && <p className="metric-note"><strong className="serif">{p.metric.value}</strong> {p.metric.note}</p>}
                   <div className="project-actions">
                     <button className="btn magnetic" onClick={(e) => open(p, e.currentTarget)}>Explore case study <IconArrowUpRight /></button>
+                    {p.live && <a className="link-line" href={p.live} target="_blank" rel="noreferrer" aria-label={'Open the live ' + p.title + ' site'}>Live site <IconArrowUpRight /></a>}
                     <a className="link-line" href={p.links[0].url} target="_blank" rel="noreferrer" aria-label={'View ' + p.title + ' source'}>Source <IconArrowUpRight /></a>
                   </div>
                 </div>
@@ -162,6 +161,38 @@ export function Work({ motion, onOpen }: { motion: boolean; onOpen: (p: Project,
           <span className="work-progress" aria-hidden="true"><span ref={bar} /></span>
           <span className="label num">0{active + 1} / 0{projects.length}</span>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** The rest of the reel: a plain index of smaller builds, each linking
+ * straight to its source and, where one exists, its live site. */
+export function MoreBuilds({ motion }: { motion: boolean }) {
+  const root = useRef<HTMLElement>(null);
+  useReveals(root, motion);
+  return (
+    <section id="more-work" ref={root} className="more-work" aria-labelledby="more-work-title">
+      <div className="wrap">
+        <h2 id="more-work-title" className="more-title" data-reveal="lines">More builds. <em>Same curiosity.</em></h2>
+        <ul className="builds">
+          {moreBuilds.map((b) => (
+            <li className="build" key={b.title} data-reveal="fade">
+              <div>
+                <h3 className="build-title" translate="no">{b.title}</h3>
+                <p className="build-context">{b.context}</p>
+              </div>
+              <div className="build-body">
+                <p>{b.note}</p>
+                <div className="tag-list">{b.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
+              </div>
+              <div className="build-links">
+                {b.live && <a className="link-line" href={b.live} target="_blank" rel="noreferrer" aria-label={'Open the live ' + b.title + ' site'}>Live site <IconArrowUpRight /></a>}
+                <a className="link-line" href={b.source} target="_blank" rel="noreferrer" aria-label={'View ' + b.title + ' source'}>Source <IconArrowUpRight /></a>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

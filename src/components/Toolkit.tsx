@@ -12,7 +12,7 @@ const notes = [
   'Infrastructure for deploying and operating software.',
   'The everyday tools that support the development process.',
 ];
-const band = ['PyTorch', 'MediaPipe', 'AWS Bedrock', 'FastAPI', 'OpenCV', 'Supabase', 'Multi-Agent Systems', 'YOLOv11', 'React Native', 'Hugging Face'];
+const band = ['LangGraph', 'PyTorch', 'MCP', 'MediaPipe', 'AWS Bedrock', 'RAG', 'FastAPI', 'OpenCV', 'Supabase', 'Multi-Agent Systems', 'YOLOv11', 'React Native', 'Hugging Face'];
 const total = toolkit.reduce((n, c) => n + c.items.length, 0);
 
 /** Scene 05. The lights come up: the whole kit is laid out on the bench,

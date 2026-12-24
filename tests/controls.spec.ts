@@ -38,7 +38,7 @@ test.describe('every control does what it says', () => {
     expect(await resumes.count()).toBeGreaterThanOrEqual(3);
     for (const el of await resumes.all()) {
       await expect(el).toHaveAttribute('download', '');
-      await expect(el).toHaveAttribute('href', '/assets/kiran-resume.pdf?v=b561963a756e');
+      await expect(el).toHaveAttribute('href', '/assets/kiran-resume.pdf?v=be49605d89e5');
     }
     const pdf = await page.request.get((await resumes.first().getAttribute('href'))!);
     expect((await pdf.body()).subarray(0, 4).toString()).toBe('%PDF');
@@ -59,8 +59,8 @@ test.describe('every control does what it says', () => {
     await toggle.click(); await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
     await page.locator('.hero .primary-button').click(); await settle(page);
-    await page.locator('.project-nav button').nth(3).click(); await settle(page);
-    await expect(page.locator('.project-nav button').nth(3)).toHaveAttribute('aria-current', 'true');
+    await page.locator('.project-nav button').nth(6).click(); await settle(page);
+    await expect(page.locator('.project-nav button').nth(6)).toHaveAttribute('aria-current', 'true');
     await page.locator('#vsyk .project-actions button').click();
     await expect(page.locator('#case-title')).toHaveText('VSYK Chits');
     await page.locator('.case-index a', { hasText: 'Scope & limitations' }).click();
@@ -95,6 +95,8 @@ test.describe('every control does what it says', () => {
     await page.getByRole('button', { name: 'Replay tie adjustment' }).click();
     await expect.poll(() => tie.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(2);
 
+    // The header hides while scrolling down and returns on the way up.
+    await page.mouse.wheel(0, -300); await settle(page);
     await page.locator('.brand').click(); await settle(page);
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Journey' }).click(); await settle(page);
     await page.locator('#journey').getByRole('tab').nth(2).click(); await settle(page);
