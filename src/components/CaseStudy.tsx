@@ -152,6 +152,7 @@ export function CaseStudy({ project, origin, motion, onClose, onNavigate }: Prop
               ))}
               {project.id === 'sign-language' && <ProjectMedia />}
               <div className="source-links">
+                {project.live && <a className="link-line" href={project.live} target="_blank" rel="noreferrer">Live site <IconArrowUpRight /></a>}
                 {project.links.map((link) => (
                   <a key={link.url} className="link-line" href={link.url} target="_blank" rel="noreferrer">{link.label} <IconArrowUpRight /></a>
                 ))}

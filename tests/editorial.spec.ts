@@ -4,7 +4,7 @@ test('toolkit lays out every category and tool at once',async({page})=>{
  await page.goto('/#toolkit');
  await expect(page.locator('#toolkit .tool-group')).toHaveCount(6);
  for(const name of ['Languages','AI & Computer Vision','Generative AI & Agents','Backend, Web & Data','Cloud & DevOps','Tools & Platforms'])await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
- await expect(page.locator('#toolkit .tool')).toHaveCount(47);
+ await expect(page.locator('#toolkit .tool')).toHaveCount(75);
  await expect(page.locator('#toolkit')).toContainText('PyTorch');await expect(page.locator('#toolkit')).toContainText('AWS Lambda');
 });
 test('method shows every step with its output and every open question',async({page})=>{
@@ -22,7 +22,7 @@ for(const width of [390,768,1440])test(`redesigned sections remain accessible at
   const audit=await new AxeBuilder({page}).include('#'+id).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,message:n.any.map(a=>a.message)}))}))).toEqual([]);
  }
  await expect(page.locator('.hero-roles li')).toHaveCount(4);
- await expect(page.locator('.finalist')).toHaveCount(4);
+ await expect(page.locator('.finalist')).toHaveCount(6);
 });
 test('credentials link to official verification and the end title is complete',async({page})=>{
  await page.goto('/#experience');

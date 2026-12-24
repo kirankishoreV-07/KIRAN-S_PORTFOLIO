@@ -8,7 +8,7 @@ import { SceneRail } from './components/SceneRail';
 import { Hero } from './components/Hero';
 import { Journey } from './components/Journey';
 import { Experience } from './components/Experience';
-import { Work } from './components/Work';
+import { MoreBuilds, Work } from './components/Work';
 import { Toolkit } from './components/Toolkit';
 import { Interests } from './components/Interests';
 import { Contact, Footer } from './components/Contact';
@@ -106,6 +106,7 @@ export default function App() {
         <Journey motion={motion} />
         <Experience motion={motion} />
         <Work motion={motion} onOpen={open} />
+        <MoreBuilds motion={motion} />
         <Toolkit motion={motion} />
         <Interests motion={motion} />
         <Contact motion={motion} />

@@ -3,6 +3,10 @@ import type { Project } from '../data';
 
 const CAPTIONS: Record<string, string> = {
   'sign-language': 'Product UI · prototype · supported-phrase recognition',
+  claimlens: 'Live site · captured December 2026',
+  vsyk: 'Live website with illustrative app screen',
+  guardian: 'Illustrative view of the planted demo scenario',
+  fraudlens: 'Illustrative graph · synthetic data',
   joulet: 'Illustrative flow · simulation-backed prototype',
 };
 const AGENTS = ['Inspector', 'Architect', 'Builder', 'Deployer', 'Validator'];
@@ -67,18 +71,60 @@ function UrbanPulse() {
 function Vsyk() {
   return (
     <div className="pv-media vs">
+      <img className="shot vs-site" src="/assets/vsyk-live.webp" alt="VSYK Chits public website home page" loading="lazy" width="1280" height="800" />
       <div className="vs-phone">
-        <p className="label">VSYK</p>
+        <p className="label">VSYK app</p>
         <p className="pv-headline">Your groups. <em>One place.</em></p>
         {['Groups', 'Installments', 'Auctions'].map((row, i) => (
           <span className="vs-row" key={row} style={{ '--i': i } as CSSProperties}>{row}<i /></span>
         ))}
       </div>
-      <div className="vs-admin">
-        <p className="label">Administration</p>
-        <p className="pv-headline">Clarity across <em>operations.</em></p>
-        <ul>{['Members', 'Settlements', 'Reporting'].map((r) => <li key={r}>{r}</li>)}</ul>
+    </div>
+  );
+}
+
+function ClaimLens() {
+  return (
+    <div className="pv-media cl">
+      <img className="shot" src="/assets/claimlens-live.webp" alt="ClaimLens live site overview" loading="lazy" width="1280" height="800" />
+    </div>
+  );
+}
+
+const FINDINGS = [['axois', 'Look-alike package'], ['.npmrc', 'Registry redirect'], ['package-lock', 'Tampered lockfile']];
+
+function Guardian() {
+  return (
+    <div className="pv-media gd">
+      <div>
+        <p className="pv-kicker label">Pull request → evidence → verdict</p>
+        <p className="pv-headline">Trust what <em>you ship.</em></p>
       </div>
+      <ul className="gd-findings">
+        {FINDINGS.map(([file, risk], i) => (
+          <li key={file} style={{ '--i': i } as CSSProperties}><span className="num">{file}</span><span>{risk}</span></li>
+        ))}
+        <li className="gd-verdict"><span className="label">Verdict</span><span>Block</span></li>
+      </ul>
+    </div>
+  );
+}
+
+const SIMS = [[70, 60], [60, 190], [150, 285]];
+
+function FraudLens() {
+  return (
+    <div className="pv-media fl">
+      <svg viewBox="0 0 600 340" aria-hidden="true">
+        {SIMS.map(([x, y]) => <path key={y} className="fl-link" d={`M${x} ${y} L250 170`} />)}
+        <path className="fl-link fl-link--spoof" d="M250 170 L395 285" />
+        {SIMS.map(([x, y], i) => <g key={y} className="fl-sim" style={{ '--i': i } as CSSProperties}><circle cx={x} cy={y} r="17" /><text x={x - 17} y={y + 36}>SIM {i + 1}</text></g>)}
+        <rect className="fl-hub" x="205" y="145" width="90" height="50" rx="10" />
+        <text className="fl-hub-text" x="250" y="176" textAnchor="middle">UPI ID</text>
+        <circle className="fl-safe" cx="395" cy="285" r="17" />
+        <text x="422" y="290">Spoofed victim · protected</text>
+      </svg>
+      <p className="pv-headline">Many numbers. <em>One gang.</em></p>
     </div>
   );
 }
@@ -103,7 +149,7 @@ function Joulet() {
   );
 }
 
-const SCENES: Record<string, () => React.JSX.Element> = { lazarus: Lazarus, 'sign-language': SignLink, urbanpulse: UrbanPulse, vsyk: Vsyk, joulet: Joulet };
+const SCENES: Record<string, () => React.JSX.Element> = { lazarus: Lazarus, 'sign-language': SignLink, urbanpulse: UrbanPulse, vsyk: Vsyk, claimlens: ClaimLens, guardian: Guardian, fraudlens: FraudLens, joulet: Joulet };
 
 export function ProjectVisual({ project: p }: { project: Project }) {
   const Scene = SCENES[p.id];
@@ -111,11 +157,11 @@ export function ProjectVisual({ project: p }: { project: Project }) {
     <div
       className={'pv pv-' + p.id}
       role="img"
-      aria-label={p.id === 'sign-language' ? 'SignLink public-access and communication-desk interface' : 'Illustrative system flow for ' + p.title}
+      aria-label={p.id === 'sign-language' ? 'SignLink public-access and communication-desk interface' : p.id === 'claimlens' ? 'ClaimLens live site overview' : p.id === 'vsyk' ? 'VSYK Chits website and app preview' : 'Illustrative system flow for ' + p.title}
     >
       <div className="pv-chrome label" aria-hidden="true">
         <span>{p.id === 'lazarus' ? 'Lazarus / Doctor' : p.title}</span>
-        <span>System study</span>
+        <span>{p.live ? 'Live project' : 'System study'}</span>
       </div>
       {Scene && <Scene />}
       <div className="pv-flow" aria-hidden="true">

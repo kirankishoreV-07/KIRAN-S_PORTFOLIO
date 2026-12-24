@@ -143,8 +143,12 @@
 .up-bar span { display: block; width: 78%; height: 100%; background: linear-gradient(90deg, var(--pc), #f0a46c); }
 
 /* VSYK */
-.vs { display: grid; grid-template-columns: auto 1fr; gap: 4cqw; align-items: center; padding-inline: 2cqw; }
+.shot { border-radius: 1.4cqw; box-shadow: 0 3cqw 6cqw -2cqw #000c, 0 0 0 1px #ffffff1a; }
+.vs .vs-site { position: absolute; left: 0; top: 0; width: auto; height: auto; max-width: 76%; max-height: 100%; }
 .vs-phone {
+  position: absolute;
+  right: 1cqw;
+  bottom: 1cqw;
   display: grid;
   gap: 1.4cqw;
   width: 26cqw;
@@ -166,14 +170,34 @@
 .vs-row i { width: 1.2cqw; height: 1.2cqw; min-width: 6px; min-height: 6px; border-top: 1px solid var(--pc); border-right: 1px solid var(--pc); }
 :root[data-motion='on'] .project-card.is-active .vs-row { animation: row-lit 4.5s infinite; animation-delay: calc(var(--i) * 0.6s); }
 @keyframes row-lit { 0%, 20% { background: color-mix(in oklab, var(--pc) 22%, transparent); } 35%, 100% { background: #ffffff09; } }
-.vs-admin { display: grid; gap: 1.6cqw; align-content: center; }
-.vs-admin ul { display: grid; gap: 0.2cqw; margin-top: 1cqw; }
-.vs-admin li {
-  padding-block: 1.2cqw;
-  border-top: 1px solid #ffffff14;
-  font-size: max(10px, 1.7cqw);
-  color: var(--dim);
-}
+
+/* The phone's text stops shrinking on small frames, so scale it whole. */
+@container (max-width: 480px) { .vs-phone { scale: 0.82; transform-origin: 100% 100%; } }
+
+/* ClaimLens */
+.cl .shot { position: absolute; top: 0; left: 50%; width: auto; height: 100%; translate: -50% 0; }
+
+/* Guardian */
+.gd { display: grid; grid-template-columns: 0.85fr 1fr; gap: 4cqw; align-items: center; }
+.gd-findings { display: grid; gap: 1.1cqw; font-size: max(9px, 1.6cqw); }
+.gd-findings li { display: flex; justify-content: space-between; gap: 1cqw; padding: 1.4cqw 1.8cqw; border-radius: 1.2cqw; background: #ffffff09; color: var(--dim); }
+.gd-findings .num { color: var(--ink); }
+.gd-findings .gd-verdict { background: color-mix(in oklab, var(--pc) 22%, transparent); color: var(--ink); align-items: center; }
+.gd-verdict > span:last-child { font-family: var(--serif); font-size: max(15px, 3cqw); line-height: 1; color: var(--pc); }
+:root[data-motion='on'] .project-card.is-active .gd-findings li:not(.gd-verdict) { animation: row-lit 4.5s infinite; animation-delay: calc(var(--i) * 0.6s); }
+
+/* FraudLens */
+.fl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fl text { fill: #b5b0a8; font-family: var(--mono); font-size: 13px; }
+.fl-link { stroke: var(--pc); stroke-width: 1.5; opacity: 0.7; }
+.fl-link--spoof { stroke: #9ebc9b; stroke-dasharray: 5 6; }
+.fl-sim circle { fill: color-mix(in oklab, var(--pc) 35%, #0b0c0f); stroke: var(--pc); }
+.fl-hub { fill: #14171e; stroke: var(--pc); }
+.fl .fl-hub-text { fill: var(--ink); }
+.fl-safe { fill: #16201a; stroke: #9ebc9b; }
+.fl .pv-headline { position: absolute; right: 0; top: 12%; width: 42%; }
+:root[data-motion='on'] .project-card.is-active .fl-sim circle { animation: sim-lit 3.6s infinite; animation-delay: calc(var(--i) * 0.5s); }
+@keyframes sim-lit { 0%, 25% { fill: var(--pc); } 50%, 100% { fill: color-mix(in oklab, var(--pc) 35%, #0b0c0f); } }
 
 /* Joulet */
 .jl { display: grid; grid-template-columns: auto auto 1fr; gap: 5cqw; align-items: center; padding-inline: 1cqw; }
